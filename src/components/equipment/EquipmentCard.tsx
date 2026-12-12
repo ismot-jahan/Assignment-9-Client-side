@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { SafeImage } from "@/components/common/SafeImage";
 import { cn } from "@/lib/utils";
 import { formatCurrency } from "@/utils/format";
 import { RENTAL_UNIT } from "@/utils/rental";
@@ -20,15 +20,12 @@ export function EquipmentCard({ equipment, action }: Props) {
   return (
     <Card className="group relative flex h-full flex-col gap-0 overflow-hidden rounded-2xl py-0 shadow-sm transition hover:shadow-lg">
       <div className="relative aspect-[4/3] w-full bg-slate-100">
-        {equipment.image && (
-          <Image
-            src={equipment.image}
-            alt={equipment.name}
-            fill
-            unoptimized
-            className="object-cover transition duration-300 group-hover:scale-105"
-          />
-        )}
+        <SafeImage
+          src={equipment.image}
+          alt={equipment.name}
+          fill
+          className="object-cover transition duration-300 group-hover:scale-105"
+        />
         <Badge
           className={cn(
             "absolute left-3 top-3",

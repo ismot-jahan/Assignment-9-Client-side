@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/common/SafeImage";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import {
   Dialog,
@@ -34,9 +34,7 @@ export function EquipmentDetailsDialog({ equipment, onClose }: Props) {
             </DialogHeader>
 
             <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-slate-100">
-              {equipment.image && (
-                <Image src={equipment.image} alt={equipment.name} fill unoptimized className="object-cover" />
-              )}
+              <SafeImage src={equipment.image} alt={equipment.name} fill className="object-cover" />
             </div>
 
             <p className="text-sm text-brand-slate">{equipment.description}</p>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { LoaderCircle } from "lucide-react";
 import { toast } from "sonner";
+import { SafeImage } from "@/components/common/SafeImage";
 import { Input } from "@/components/ui/input";
 import { uploadService } from "@/services/upload.service";
 import { getErrorMessage } from "@/utils/error";
@@ -38,7 +38,7 @@ export function ImageUpload({ value, onChange }: Props) {
     <div className="space-y-3">
       {value && (
         <div className="relative h-40 w-full max-w-xs overflow-hidden rounded-xl border bg-slate-100">
-          <Image src={value} alt="Preview" fill unoptimized className="object-cover" />
+          <SafeImage src={value} alt="Preview" fill className="object-cover" />
         </div>
       )}
       <div className="flex items-center gap-3">

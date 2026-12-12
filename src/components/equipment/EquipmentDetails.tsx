@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useParams } from "next/navigation";
 import { Heart, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { ErrorState } from "@/components/common/ErrorState";
+import { SafeImage } from "@/components/common/SafeImage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -86,9 +86,7 @@ export function EquipmentDetails() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="grid gap-8 md:grid-cols-2">
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-slate-100">
-          {equipment.image && (
-            <Image src={equipment.image} alt={equipment.name} fill unoptimized className="object-cover" />
-          )}
+          <SafeImage src={equipment.image} alt={equipment.name} fill className="object-cover" />
         </div>
 
         <div>

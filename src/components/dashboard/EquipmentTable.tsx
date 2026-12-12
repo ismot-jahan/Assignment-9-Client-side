@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Check, Eye, Pencil, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { SafeImage } from "@/components/common/SafeImage";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { EquipmentDetailsDialog } from "@/components/equipment/EquipmentDetailsDialog";
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,7 @@ export function EquipmentTable({ rows, loading, mode, editHref, onChanged }: Pro
       cell: (e) => (
         <div className="flex items-center gap-3">
           <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-slate-100">
-            {e.image && <Image src={e.image} alt="" fill unoptimized className="object-cover" />}
+            <SafeImage src={e.image} alt="" fill className="object-cover" />
           </div>
           <span className="font-medium">{e.name}</span>
         </div>
